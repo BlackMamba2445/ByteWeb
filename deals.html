@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ByteBay – Deals</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Top bar: logo, page menu and the cart button (its count is updated by cartUI() in app.js) -->
+    <header>
+      <div class="bar">
+        <a class="logo" href="index.html">
+          <i></i>
+          ByteBay
+        </a>
+        <nav aria-label="Main menu">
+          <a href="index.html">Home</a>
+          <a href="hardware.html">Hardware</a>
+          <a href="software.html">Software</a>
+          <a href="tools.html">Dev Tools</a>
+          <a href="repair.html">Repair</a>
+          <a href="deals.html" class="on">Deals</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <span class="cart" id="cart">Cart: 0</span>
+      </div>
+    </header>
+    <!-- Page content. data-cat tells app.js which products to list on shop pages -->
+    <main data-page="deals" data-cat="deals">
+      <h1>Deals</h1>
+      <p>Limited stock. Prices drop when the stock does.</p>
+      <div class="card filt">
+        <div>
+          <label for="min-price-deals">Min price</label>
+          <input
+            id="min-price-deals"
+            type="range"
+            min="0"
+            max="600"
+            step="10"
+            value="0"
+            data-f="min"
+          />
+        </div>
+        <div>
+          <label for="max-price-deals">Max price</label>
+          <input
+            id="max-price-deals"
+            type="range"
+            min="0"
+            max="600"
+            step="10"
+            value="600"
+            data-f="max"
+          />
+        </div>
+        <div>
+          <label for="sort-by-deals">Sort by</label>
+          <select id="sort-by-deals" data-f="sort">
+            <option value="default">Featured</option>
+            <option value="lo">Price: low to high</option>
+            <option value="hi">Price: high to low</option>
+          </select>
+        </div>
+        <div class="price" data-range></div>
+      </div>
+      <div class="grid" data-grid></div>
+      <h2>Repair bundles</h2>
+      <div class="wrap">
+        <table>
+          <tr>
+            <th>Bundle</th>
+            <th>Includes</th>
+            <th>Price</th>
+          </tr>
+          <tr>
+            <td>Tune-up</td>
+            <td>Clean-out, thermal paste, OS update</td>
+            <td class="price">$45</td>
+          </tr>
+          <tr>
+            <td>Speed boost</td>
+            <td>1 TB SSD, clean OS install, data transfer</td>
+            <td class="price">$95</td>
+          </tr>
+          <tr>
+            <td>Student dev setup</td>
+            <td>OS, IDE, Git, database tools</td>
+            <td class="price">$35</td>
+          </tr>
+        </table>
+      </div>
+    </main>
+    <footer>
+      © 2026 ByteBay · Computer hardware, software, dev tools and repair · Mon–Sat 9:00–18:00
+    </footer>
+    <!-- All behavior (products, customizer, cart, filters) lives in js/app.js -->
+    <script src="js/app.js"></script>
+  </body>
+</html>

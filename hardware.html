@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ByteBay – Hardware</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Top bar: logo, page menu and the cart button (its count is updated by cartUI() in app.js) -->
+    <header>
+      <div class="bar">
+        <a class="logo" href="index.html">
+          <i></i>
+          ByteBay
+        </a>
+        <nav aria-label="Main menu">
+          <a href="index.html">Home</a>
+          <a href="hardware.html" class="on">Hardware</a>
+          <a href="software.html">Software</a>
+          <a href="tools.html">Dev Tools</a>
+          <a href="repair.html">Repair</a>
+          <a href="deals.html">Deals</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <span class="cart" id="cart">Cart: 0</span>
+      </div>
+    </header>
+    <!-- Page content. data-cat tells app.js which products to list on shop pages -->
+    <main data-page="hardware" data-cat="hardware">
+      <h1>Hardware</h1>
+      <p>
+        Components and peripherals. Pick a spec, a quality grade and extra parts with Customize.
+      </p>
+      <div class="card filt">
+        <div>
+          <label for="min-price-hardware">Min price</label>
+          <input
+            id="min-price-hardware"
+            type="range"
+            min="0"
+            max="600"
+            step="10"
+            value="0"
+            data-f="min"
+          />
+        </div>
+        <div>
+          <label for="max-price-hardware">Max price</label>
+          <input
+            id="max-price-hardware"
+            type="range"
+            min="0"
+            max="600"
+            step="10"
+            value="600"
+            data-f="max"
+          />
+        </div>
+        <div>
+          <label for="sort-by-hardware">Sort by</label>
+          <select id="sort-by-hardware" data-f="sort">
+            <option value="default">Featured</option>
+            <option value="lo">Price: low to high</option>
+            <option value="hi">Price: high to low</option>
+          </select>
+        </div>
+        <div class="price" data-range></div>
+      </div>
+      <div class="grid" data-grid></div>
+    </main>
+    <footer>
+      © 2026 ByteBay · Computer hardware, software, dev tools and repair · Mon–Sat 9:00–18:00
+    </footer>
+    <!-- All behavior (products, customizer, cart, filters) lives in js/app.js -->
+    <script src="js/app.js"></script>
+  </body>
+</html>

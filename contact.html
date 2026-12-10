@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ByteBay – Contact</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Top bar: logo, page menu and the cart button (its count is updated by cartUI() in app.js) -->
+    <header>
+      <div class="bar">
+        <a class="logo" href="index.html">
+          <i></i>
+          ByteBay
+        </a>
+        <nav aria-label="Main menu">
+          <a href="index.html">Home</a>
+          <a href="hardware.html">Hardware</a>
+          <a href="software.html">Software</a>
+          <a href="tools.html">Dev Tools</a>
+          <a href="repair.html">Repair</a>
+          <a href="deals.html">Deals</a>
+          <a href="about.html">About</a>
+          <a href="contact.html" class="on">Contact</a>
+        </nav>
+        <span class="cart" id="cart">Cart: 0</span>
+      </div>
+    </header>
+    <!-- Page content. data-cat tells app.js which products to list on shop pages -->
+    <main data-page="contact" data-cat="">
+      <h1>Contact us</h1>
+      <div class="two">
+        <div class="card">
+          <label for="name-contact">Name</label>
+          <input id="name-contact" data-name autocomplete="name" />
+          <label for="email-contact">Email</label>
+          <input id="email-contact" type="email" autocomplete="email" />
+          <label for="message-contact">Message</label>
+          <textarea id="message-contact" rows="4"></textarea>
+          <button class="btn" data-send style="margin-top: 14px">Send message</button>
+          <div data-result></div>
+        </div>
+        <div>
+          <p>
+            <b style="color: var(--tx)">Visit:</b>
+            IloIlo City, Western Visayas
+            <br />
+            <b style="color: var(--tx)">Call:</b>
+            (000) 123-4567
+            <br />
+            <b style="color: var(--tx)">Email:</b>
+           bytebay@gmail.com
+            <br />
+            <b style="color: var(--tx)">Hours:</b>
+            Mon–Sat 9:00–18:00
+          </p>
+          <p>The website handles requests, scheduling, tracking, and information. Physical repairs are done offline by technicians. It does not replace professional hardware diagnosis for complex issues.</p>
+        </div>
+      </div>
+    </main>
+    <footer>
+      © 2026 ByteBay · Computer hardware, software, dev tools and repair · Mon–Sat 9:00–18:00
+    </footer>
+    <!-- All behavior (products, customizer, cart, filters) lives in js/app.js -->
+    <script src="js/app.js"></script>
+  </body>
+</html>
